@@ -1,0 +1,77 @@
+{
+  "_canvas": "tapFrac is [x / 1080, yFromTop / 2400]. The CanvasScaler matches on HEIGHT at 1080x2400 and the capture device is forced to exactly that, so a canvas coordinate is a device pixel. Every figure below is read out of CfdConfig.cs (MenuNavLeftX/MenuNavTopY, SpinY, PausePillX/TopRowY) or out of CfdLobbyView's own card table, and each tap lands at the CENTRE of the control it names, at least 50 units inside its box, clear of the status bar at the top and the navigation bar at the bottom. No two of them collide.",
+  "_walk": "The reels are reached through the lobby rather than straight off PLAY, so the album carries the hub, the stake lanes and the machine. On the machine the walk spends four spins: two ordinary ones, the one that fills the signal lane, and the press that cashes it in - so the last two frames are a green armed lane and the free dash itself, which look nothing like the two before them. The paused card closes the album over the running dash.",
+  "_safety": "Nothing in this machine is on a clock and no spin can end the game: the only card that interrupts play is the out-of-credits one, and the opening balance of 2000 buys sixty-six spins at this lane, so four taps can never reach it. The signal preview is what makes steps six and seven deterministic - the first dash of an install is unlocked after exactly three paid spins whatever the reels do, because the preview charges one pip a spin flat. The idle auto-pilot needs thirty-four seconds of silence before it spins by itself while this walk taps every three or four, so a scripted tap always wins the race. waitLoader is on step one only: the brand card is the only loader in the app, and every later screen is a panel switch in the same scene.",
+  "steps": [
+    {
+      "waitLoader": true,
+      "wait": 2.5,
+      "shot": "01_MenuScreen",
+      "screen": "menu",
+      "why": "the hub after the brand card hands over: the weekly board, the signal and collection chips, PLAY NOW and the six routes"
+    },
+    {
+      "tapFrac": [0.2685, 0.7],
+      "label": "SLOT LOBBY",
+      "control": "menu/LobbyKey centre (290, 1680)",
+      "wait": 2.2,
+      "shot": "02_LobbyScreen",
+      "screen": "menu",
+      "why": "the lobby replaces the hub: four stake lanes, the first open and three showing live unlock progress"
+    },
+    {
+      "tapFrac": [0.5, 0.2333],
+      "label": "ENTER LANE",
+      "control": "lobby/Lane0 card centre (540, 560)",
+      "wait": 3.0,
+      "shot": "03_GameScreen_Idle",
+      "screen": "lobby",
+      "why": "the machine opens at rest: the three by three board, STAKE 30, the signal lane empty and SPIN lit"
+    },
+    {
+      "tapFrac": [0.5, 0.7708],
+      "label": "SPIN",
+      "control": "game/SpinKey centre (540, 1850)",
+      "wait": 3.6,
+      "shot": "04_GameScreen_Spin1",
+      "screen": "game",
+      "why": "the reels have stopped on a new board, the credits have changed and the result strip says what happened"
+    },
+    {
+      "tapFrac": [0.5, 0.7708],
+      "label": "SPIN",
+      "control": "game/SpinKey centre (540, 1850)",
+      "wait": 3.6,
+      "shot": "05_GameScreen_Spin2",
+      "screen": "game",
+      "why": "a different board, a second pip on the signal lane and a different result strip"
+    },
+    {
+      "tapFrac": [0.5, 0.7708],
+      "label": "SPIN",
+      "control": "game/SpinKey centre (540, 1850)",
+      "wait": 3.6,
+      "shot": "06_GameScreen_Armed",
+      "screen": "game",
+      "why": "the third pip fills the preview: the lane turns green, all three lamps light, the SPIN key takes a green rim and the strip reads SIGNAL READY"
+    },
+    {
+      "tapFrac": [0.5, 0.7708],
+      "label": "SPIN",
+      "control": "game/SpinKey centre (540, 1850)",
+      "wait": 3.6,
+      "shot": "07_BonusFreeDash",
+      "screen": "game",
+      "why": "the green lane is spent: the frame turns green, the FREE DASH banner appears over the board and the stake plate reads STAKE 0 - FREE DASH"
+    },
+    {
+      "tapFrac": [0.8796, 0.0708],
+      "label": "PAUSE",
+      "control": "game/PausePill centre (950, 170)",
+      "wait": 2.6,
+      "shot": "08_PauseCard",
+      "screen": "game",
+      "why": "the paused card opens over the dash with the live session clock, and holds the dash while it is up"
+    }
+  ]
+}
